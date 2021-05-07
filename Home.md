@@ -10,14 +10,14 @@ This is a Python Flask app used for parsing contact information into spreadsheet
 ## Compiling submitted information
 1. The user adds blocks of contact information to the page's textbox, formatted according to the page's instructions which can also be found in this repo's [README.md](https://github.com/spark-c/web-contact-converter).
 1. At any point, the user may click the "COMPILE" button, and the textbox contents will be sent to the server for processing.
-1. Using my [kidslinked-converter](https://github.com/spark-c/kidslinked-converter) library, the data is regex'd, parsed, and made into Company/Detail objects.
+1. Using my [kidslinkedConverter](https://github.com/spark-c/kidslinkedConverter) library, the data is regex'd, parsed, and made into Company/Detail objects.
 1. The server adds these objects to the appropriate database tables, and returns the information to the front-end as JSON.
 1. The data is built into table rows and appended to the page.
 
 ## Generating spreadsheets
 1. At any point, the user may click "GENERATE" to send a request to the server for a spreadsheet.
 1. Upon receiving this request, the server queries the database for all information belonging to the user and converts it into Company objects.
-1. The aforementioned kidslinked-converter library uses openpyxl to create a spreadsheet containing the information from the created objects.
+1. The aforementioned kidslinkedConverter library uses openpyxl to create a spreadsheet containing the information from the created objects.
 1. The sheet is saved to the server's /output directory and served to the user. (The new file overwrites any existing file in that dir).
 
 ## Deleting information
